@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}
+Patient Dashboard
+{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="/static/css/patient_dashboard.css">
+
+<div class="dashboard-container">
+
+    <header class="dashboard-header">
+
+        <h1>
+            Smart Healthcare
+        </h1>
+
+        <h2 id="patientName">
+            Welcome
+        </h2>
+
+    </header>
+
+    <section class="stats-container">
+
+        <div class="stat-card">
+
+            <h3>Upcoming</h3>
+
+            <p id="upcomingCount">0</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>Completed</h3>
+
+            <p id="completedCount">0</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>Cancelled</h3>
+
+            <p id="cancelledCount">0</p>
+
+        </div>
+
+    </section>
+
+    <section class="quick-actions">
+
+        <button id="findDoctorsBtn">
+            Find Doctors
+        </button>
+
+        <button id="bookAppointmentBtn">
+            Book Appointment
+        </button>
+
+        <button id="historyBtn">
+            Appointment History
+        </button>
+
+        <button id="profileBtn">
+            My Profile
+        </button>
+
+    </section>
+
+    <section class="appointments">
+
+        <h2>
+            Recent Appointments
+        </h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Doctor</th>
+
+                    <th>Date</th>
+
+                    <th>Time</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="recentAppointments">
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+</div>
+
+<script src="/static/js/config.js"></script>
+<script src="/static/js/api/patient_api.js"></script>
+<script src="/static/js/pages/patient_dashboard.js"></script>
+
+{% endblock %}

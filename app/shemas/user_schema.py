@@ -44,4 +44,5 @@ class PartialUpdateUser(BaseModel):
      email: EmailStr | None = Field(default=None)
 
 
-    
+class DeactivateAccountRequest(BaseModel):
+    password: str = Field(min_length=1, max_length=100)

@@ -11,13 +11,20 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from app.models.base import Base
 from app.models.audit_log_model import AuditLog
 from app.models.uer_models import User
-from app.database import DATABASE_URL
+from app.models.patient_models import Patient
+from app.database import  SQLALCHEMY_DATABASE_URL
+from app.models.doctor_models import Doctor
+from app.models.appointment_models import Appointment
+from app.models.doctor_availability_models import DoctorAvailability
+from app.models.password_reset_model_token import PasswordResetToken
+from app.models.email_verification_token_model import EmailVerificationToken
+from app.models.refresh_token_model import RefreshToken
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
 
-config.set_main_option("sqlalchemy.url", DATABASE_URL)
+config.set_main_option("sqlalchemy.url",SQLALCHEMY_DATABASE_URL)
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
 if config.config_file_name is not None:

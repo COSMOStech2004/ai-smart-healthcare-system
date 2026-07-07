@@ -18,7 +18,8 @@ from app.services.admin_service import (
     get_all_users,
     restore_user,
     get_deleted_users,
-    get_audit_logs
+    get_audit_logs,
+    reactivate_user
 )
 
 router = APIRouter()
@@ -88,4 +89,8 @@ def change_user_role(
     user: User = Depends(get_current_admin_user)
 ):
     return update_user_role(db, user_id, role_data,user)
+
+@router.patch("/users/{user_id}/reactivate")
+def reactivate_user_account(user_id: int,db: Session = Depends(get_db),admin_user: User = Depends(get_current_admin_user)):
+    return reactivate_user(db,user_id,admin_user)
 
